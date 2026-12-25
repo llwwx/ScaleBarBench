@@ -1,0 +1,20 @@
+{
+  "type": "select",
+  "label": "Distance unit",
+  "options": [
+    [
+      "auto",
+      "Automatic"
+    ],
+    [
+      "m",
+      "Meters"
+    ],
+    [
+      "km",
+      "Kilometers"
+    ]
+  ],
+  "default": "auto",
+  "alternate": "m"
+}
