@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344" role="img" aria-labelledby="title" lang="zh-CN">
+<title id="title">先计算比例尺长度，再加两边留白 示例 A · 比例尺本体长 25 mm，包含留白的 SVG 总宽为 37 mm。</title>
+<defs><linearGradient id="bg" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#0a1423"/><stop offset="1" stop-color="#14263a"/></linearGradient></defs>
+<rect x="0" y="0" width="960" height="344" rx="18" fill="url(#bg)" stroke="none" opacity="1"/>
+<text x="34" y="45" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26.00" font-weight="650" letter-spacing="0" fill="#f6f9ff">先计算比例尺长度，再加两边留白</text>
+<path d="M35 62L925 62" stroke="#2a425e" stroke-width="1" stroke-dasharray="none"/>
+<path d="M35 285L925 285" stroke="#2a425e" stroke-width="1" stroke-dasharray="none"/>
+<rect x="35" y="307" width="4" height="16" rx="2" fill="#9ddc9b" stroke="none" opacity="1"/>
+<text x="52" y="321" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.00" font-weight="400" letter-spacing="0" fill="#c2d2e4">示例 A · 比例尺本体长 25 mm，包含留白的 SVG 总宽为 37 mm。</text>
+<text x="46" y="105" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.00" font-weight="600" letter-spacing="0" fill="#f6f9ff">文件总宽 · 37 mm</text>
+<rect x="48" y="124" width="520" height="128" rx="6" fill="#e9f3f8" stroke="none" opacity="1"/>
+<rect x="132" y="138" width="352" height="42" rx="0" fill="white" stroke="#0a1423" opacity="1"/>
+<rect x="132" y="138" width="176" height="42" rx="0" fill="#0a1423" stroke="none" opacity="1"/>
+<text x="132" y="225" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30.00" font-weight="600" letter-spacing="0" fill="#0a1423">0</text>
+<text x="308" y="225" text-anchor="middle" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30.00" font-weight="600" letter-spacing="0" fill="#0a1423">1</text>
+<text x="484" y="225" text-anchor="end" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30.00" font-weight="600" letter-spacing="0" fill="#0a1423">2 km</text>
+<text x="615" y="119" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16.00" font-weight="400" letter-spacing="0" fill="#c2d2e4">像素数</text>
+<text x="912" y="119" text-anchor="end" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="20.00" font-weight="600" letter-spacing="0" fill="#9ddc9b">200 px</text>
+<path d="M615 138L911 138" stroke="#2a425e" stroke-width="1" stroke-dasharray="none"/>
+<text x="615" y="177" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16.00" font-weight="400" letter-spacing="0" fill="#c2d2e4">标尺长度</text>
+<text x="912" y="177" text-anchor="end" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="20.00" font-weight="600" letter-spacing="0" fill="#9ddc9b">25 mm</text>
+<path d="M615 196L911 196" stroke="#2a425e" stroke-width="1" stroke-dasharray="none"/>
+<text x="615" y="235" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16.00" font-weight="400" letter-spacing="0" fill="#c2d2e4">两边留白</text>
+<text x="912" y="235" text-anchor="end" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="20.00" font-weight="600" letter-spacing="0" fill="#9ddc9b">6 + 6 mm</text>
+<path d="M615 254L911 254" stroke="#2a425e" stroke-width="1" stroke-dasharray="none"/>
+</svg>

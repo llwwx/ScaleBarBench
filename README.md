@@ -1,34 +1,104 @@
-# ScaleBarBench
+<div align="center">
 
-> Create a physical-distance scale bar for a raster export.
+<img src="assets/banner.svg" alt="ScaleBarBench · Size a scale bar for the final printed figure." width="960">
 
-![Actual local browser screenshot](assets/demo.png)
+**Size a scale bar for the final printed figure.**
 
-[中文说明](README.zh-CN.md) · [Open index.html](index.html) · [Example A](examples/fixture.json) · [Example B](examples/variant.json)
+<img src="assets/badges.svg" alt="Node.js 22+ · 0BSD">
+
+**English** · [简体中文](README.zh-CN.md) · [Download ZIP](https://github.com/llwwx/ScaleBarBench/archive/refs/heads/main.zip) · [CI](https://github.com/llwwx/ScaleBarBench/actions/workflows/ci.yml) · [Issues](https://github.com/llwwx/ScaleBarBench/issues)
+
+[Why it helps](#why-it-helps) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Input and output](#input-and-output) · [Limits](#limits) · [Development](#development) · [License](#license)
+
+</div>
+
+## Why it helps
+
+A map inset can be correct on screen and wrong on paper. Example A shows a 1,200-pixel raster placed at 150 mm in the final layout.
+
+- Resizing the image after drawing a bar changes the physical scale.
+- The SVG includes margins beyond the marked distance.
+- A degree of longitude has no single fixed length across latitudes.
+
+<img src="assets/concept.svg" alt="Example A · The bar is 25 mm long. The complete SVG is 37 mm wide." width="960">
 
 ## Quick start
 
-Download this repository and open `index.html` with a modern browser. No server, build step, account, API key or GPU is needed. Open a local JSON file or paste/edit data, select the analysis control, then download the JSON report. If the operation produces a file (e.g. CSV, SVG or merged text), **Download artifact** saves it separately.
+1. [Download and extract the ZIP](https://github.com/llwwx/ScaleBarBench/archive/refs/heads/main.zip). Open [index.html](index.html) **from the extracted folder**. The single page runs offline without Node.js, an account or a server.
+2. Choose **Automatic**. **Example A** returns 2 km. Switch to **Meters** for 2000 m with identical geometry. **Example B** gives 100 m. Place the downloaded SVG at its stated width.
+3. Use **Open local JSON** or edit the JSON directly, then click **Analyze**. **Download report** saves `report.json`. **Download artifact** saves `scale-bar.svg` when available.
 
-## Input contract
+[Example A](examples/fixture.json) · [Example B](examples/variant.json) · [Browser screenshot](assets/demo.png)
 
-meters_per_pixel from an independently known projected resolution, image_width_px, display_width_mm at publication, target_fraction of image width, unit m/km/auto. Chooses largest 1/2/5 distance <= desired bar width; SVG download.
+<img src="assets/demo.svg" alt="Node.js · fixture.json · Bar length · 2 km" width="960">
 
-## Boundaries
+## How it works
 
-Valid for uniform actual ground distance per pixel, not geographic degrees or variable scale in unprojected images. Embed at specified final width. No CRS inference.
+The distance budget is `meters_per_pixel × image_width_px × target_fraction`. The largest 1–2–5 step within the budget becomes the marked distance. Example A allows 3,360 m and selects 2,000 m.
 
-Data is synthetic in the examples. Everything runs locally, no network requests or persistent storage. JSON numbers use JavaScript number semantics.
+Divide by ground resolution to obtain 200 image pixels. Multiplying by `150 / 1200` gives 25 mm. Two 6 mm margins bring the full file to 37 mm.
+
+Run the following from the repository root using Node.js 22 or newer.
+
+```sh
+node -p "JSON.stringify(require('./core.cjs').analyze(require('./examples/fixture.json'), 'auto').summary)"
+```
+
+A small CI check for Example A can use the same analyzer. Save this as `check.cjs` in the repository root and run `node check.cjs`. The condition is specific to this example.
+
+```js
+const { analyze } = require('./core.cjs');
+const data = require('./examples/fixture.json');
+const r = analyze(data, 'auto');
+console.log(r.summary);
+if (r.summary.bar_width_mm !== 25 || r.details.label !== "2 km") process.exitCode = 1;
+```
+
+## Input and output
+
+| Field | Contract |
+| --- | --- |
+| `meters_per_pixel` | Uniform positive ground resolution up to 10⁶ m/px. |
+| `image_width_px` | Integer from 1 to 10⁷. |
+| `display_width_mm` | Final image width greater than 0 and at most 5,000 mm. |
+| `target_fraction` | Fraction of image width in (0, 1]. Distance budget must be at least 10⁻⁸ m. |
+
+**Distance unit** · `auto` · `m` · `km`. The browser starts at `'auto'`. The API default is `'auto'`.
+
+Example A is a complete input object. Pass the control value as the second argument to `analyze`.
+
+```json
+{
+  "meters_per_pixel": 10,
+  "image_width_px": 1200,
+  "display_width_mm": 150,
+  "target_fraction": 0.28
+}
+```
+
+The [expected report](examples/fixture.report.json) uses `schema_version: 1` and contains `summary`, `details` and `artifact`. `summary` reports distance, pixels, bar length in mm and actual width fraction. `details.svg` equals the contents of `scale-bar.svg`. Automatic units change at 1,000 m.
+
+## Limits
+
+Use an independently verified, uniform ground resolution. The tool does not infer a projection or correct for varying scale. Recheck the physical dimensions after layout changes.
+
+The examples are synthetic. Files opened in the browser are limited to 3,000,000 bytes. Data stays in the tab until you save a report. Reports may contain your input values. Use distinct JSON keys and finite numbers. The editor uses JavaScript `JSON.parse` and duplicate keys keep the last value.
 
 ## Development
 
-Node.js 22+; no dependencies.
+[CI](.github/workflows/ci.yml) covers Node.js 22 and 24 on Linux, Windows and macOS. No packages are required.
 
 ```sh
 npm test
 npm run build
+git diff --exit-code -- index.html
+npm pack --dry-run
 ```
 
-The shipped HTML inlines `core.cjs` and the UI source; regenerate it after changes. `core.cjs` exposes the domain analyzer and render function for Node consumers. Contributions with reproducible counterexamples are welcome.
+Edit [core.cjs](core.cjs) or [src](src/) and rebuild before committing [index.html](index.html). The diff check detects a stale generated page on a clean checkout. Include a minimal synthetic example in a bug report.
 
-License: 0BSD.
+[Tests](tests/) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+
+## License
+
+[0BSD](LICENSE)
