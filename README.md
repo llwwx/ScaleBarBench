@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="ScaleBarBench · Size a scale bar for the final printed figure." width="960">
+<img src="assets/banner.svg" alt="ScaleBarBench · Size a scale bar for the final printed figure." width="730">
 
 **Size a scale bar for the final printed figure.**
 
@@ -11,6 +11,12 @@
 [Why it helps](#why-it-helps) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Input and output](#input-and-output) · [Limits](#limits) · [Development](#development) · [License](#license)
 
 </div>
+
+**One-minute demo** · [Download and extract the ZIP](https://github.com/llwwx/ScaleBarBench/archive/refs/heads/main.zip), open [index.html](index.html) and select **Example A**. The page runs locally in your browser.
+
+At 10 m per pixel, a 1,200 px map printed 150 mm wide has a 42 mm target. Example A picks **2 km at 25 mm**. Click **Use 1 km** to regenerate a 12.5 mm scale bar and download the SVG.
+
+Supply a uniform ground resolution. Widths refer to the bar, excluding the SVG margins. [See the input](examples/fixture.json) · [Check the result](examples/print-choices.json)
 
 ## Why it helps
 
@@ -25,12 +31,24 @@ A map inset can be correct on screen and wrong on paper. Example A shows a 1,200
 ## Quick start
 
 1. [Download and extract the ZIP](https://github.com/llwwx/ScaleBarBench/archive/refs/heads/main.zip). Open [index.html](index.html) **from the extracted folder**. The single page runs offline without Node.js, an account or a server.
-2. Choose **Automatic**. **Example A** returns 2 km. Switch to **Meters** for 2000 m with identical geometry. **Example B** gives 100 m. Place the downloaded SVG at its stated width.
+2. Choose **Automatic**. **Example A** returns 2 km. Switch to **Meters** for 2000 m with the same bar length. **Example B** gives 100 m. Place the downloaded SVG at its stated width.
 3. Use **Open local JSON** or edit the JSON directly, then click **Analyze**. **Download report** saves `report.json`. **Download artifact** saves `scale-bar.svg` when available.
 
 [Example A](examples/fixture.json) · [Example B](examples/variant.json) · [Browser screenshot](assets/demo.png)
 
 <img src="assets/demo.svg" alt="Node.js · fixture.json · Bar length · 2 km" width="960">
+
+### Compare print sizes
+
+On **Example A**, click **Save print-choices.json** for the [separate diagnostic file](examples/print-choices.json). **Download report** still exports the original v1 report.
+
+The comparison includes the previous, selected and next 1–2–5 distances. `fits` checks the requested fraction. `selectable` also permits a larger target if the bar still fits the full image and numeric limits. Choosing a distance updates `target_fraction` in the editor. Keep the SVG at its stated size when placing it in the final map.
+
+From the project root with Node.js 22 or newer, check `choices[1].width_mm` for Example A using `printChoices`. Expected output is `25`.
+
+```sh
+node -p "require('./core.cjs').printChoices(require('./examples/fixture.json')).choices[1].width_mm"
+```
 
 ## How it works
 

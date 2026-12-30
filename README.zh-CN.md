@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="ScaleBarBench · 按最终印刷宽度计算地图比例尺。" width="960">
+<img src="assets/banner.zh-CN.svg" alt="ScaleBarBench · 按最终印刷宽度计算地图比例尺。" width="730">
 
 **按最终印刷宽度计算地图比例尺。**
 
@@ -11,6 +11,12 @@
 [使用场景](#使用场景) · [快速开始](#快速开始) · [计算方法](#计算方法) · [输入与输出](#输入与输出) · [适用边界](#适用边界) · [开发验证](#开发验证) · [许可](#许可)
 
 </div>
+
+**1 分钟上手** · [下载并解压](https://github.com/llwwx/ScaleBarBench/archive/refs/heads/main.zip)，双击 [index.html](index.html)，选择 **Example A**。全程在浏览器本地运行。
+
+示例 A 的地图宽 1,200 像素，每像素 10 米，印刷宽度 150 毫米，比例尺目标宽 42 毫米。工具选中 **2 千米，对应 25 毫米**。点击 **Use 1 km** 可重建 12.5 毫米宽的比例尺并下载 SVG。
+
+需提供均匀地面分辨率。宽度指比例尺本体，不含 SVG 留白。 [查看输入](examples/fixture.json) · [核对结果](examples/print-choices.json)
 
 ## 使用场景
 
@@ -25,12 +31,24 @@
 ## 快速开始
 
 1. [下载并解压 ZIP](https://github.com/llwwx/ScaleBarBench/archive/refs/heads/main.zip)，在解压目录内双击 [index.html](index.html)。页面可独立离线运行，无需安装 Node.js、注册账号或启动服务器。
-2. 选择 **Automatic**，**Example A** 得到 2 km。切换为 **Meters** 后显示 2000 m，几何尺寸不变。**Example B** 得到 100 m。插入时请使用 SVG 标注的完整宽度。
+2. 选择 **Automatic**，**Example A** 得到 2 km。切换为 **Meters** 后显示 2000 m，比例尺长度不变。**Example B** 得到 100 m。插入时请使用 SVG 标注的完整宽度。
 3. 用 **Open local JSON** 载入本地 JSON，也可直接修改输入框。点击 **Analyze**，再用 **Download report** 保存 `report.json`。有可导出的结果时，点击 **Download artifact** 另存 `scale-bar.svg`。
 
 [示例 A](examples/fixture.json) · [示例 B](examples/variant.json) · [浏览器截图](assets/demo.png)
 
 <img src="assets/demo.zh-CN.svg" alt="Node.js · fixture.json · 比例尺长度 · 2 km" width="960">
+
+### 比较印刷尺寸
+
+在 **Example A** 下点击 **Save print-choices.json**，即可单独下载[示例明细](examples/print-choices.json)。**Download report** 仍导出原版 v1 报告。
+
+表格沿 1、2、5 刻度序列列出前一档、当前档和后一档。`fits` 判断是否满足目标比例。`selectable` 允许放宽目标，但必须放得下整幅图且符合数值限制。选择距离会更新编辑器中的 `target_fraction`。排版时请保持 SVG 声明的物理尺寸。
+
+用 Node.js 22 或更高版本在仓库根目录调用 `printChoices`，核对示例 A 的 `choices[1].width_mm`，预期输出 `25`。
+
+```sh
+node -p "require('./core.cjs').printChoices(require('./examples/fixture.json')).choices[1].width_mm"
+```
 
 ## 计算方法
 
