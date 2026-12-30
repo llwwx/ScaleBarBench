@@ -18,6 +18,7 @@ function clearResults(message, invalid = false) {
   last = null;
   for (const key of ["download", "artifact", "exportExtra"]) $(key).disabled = true;
   for (const el of [metrics, chart, output, $("diagnostic")]) el.replaceChildren();
+  $("overview").replaceChildren();
   $("resultBlock").hidden = true;
   state.textContent = message;
   state.className = invalid ? "status error" : "status";
@@ -40,6 +41,7 @@ function card(key, value) {
   }
   const node = document.createElement("div");
   node.className = "card";
+  if (!text.title) text.title = text.textContent;
   node.append(label, text);
   return node;
 }
@@ -54,6 +56,8 @@ function run() {
     chart.innerHTML = render(r);
     $("diagnostic").innerHTML = renderChoices(extra);
     output.textContent = JSON.stringify(r, null, 2);
+    syncFields(data);
+    drawOverview(data, r, extra);
     $("resultBlock").hidden = false;
     pendingRaw = false;
     offerDistances(extra);
@@ -138,5 +142,67 @@ function offerDistances(x) {
   }
   $("diagnostic").append(buttons);
 }
+
+// Build the overview from the same analysis that drives the downloadable report.
+// Insert source values as text, even when a label happens to contain markup.
+function drawOverview(data, report, extra) {
+  const target = $("overview");
+  target.replaceChildren();
+  const { details, summary } = report;
+  const number = (v) => Number(v.toPrecision(5)).toString();
+  function item(parent, tag, cls, text) {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text !== undefined) el.textContent = String(text);
+    parent.append(el);
+    return el;
+  }
+  const heading = item(target, "div", "viewhead");
+  function caption(name, note) {
+    item(heading, "h3", "", name);
+    item(heading, "span", "viewnote", note);
+  }
+
+  const ratio = summary.actual_fraction;
+  caption("Printed map width", number(data.display_width_mm) + " mm");
+  const preview = item(target, "div", "mapwidth");
+  const bar = item(preview, "div", "mapbar");
+  bar.style.width = 100 * ratio + "%";
+  const tick = item(preview, "div", "limit");
+  tick.style.left = 100 * data.target_fraction + "%";
+  const legend = item(target, "div", "legend");
+  item(legend, "span", "swatch", details.label + " · " + number(summary.bar_width_mm) + " mm");
+  item(legend, "span", "swatch warning", "Target · " + number(extra.target_width_mm) + " mm");
+}
+
+// The form is a second editor for the same JSON, never a second source of results.
+const parameters = document.querySelectorAll("[data-input]");
+function syncFields(values) {
+  for (const x of parameters) x.value = values[x.dataset.input];
+}
+for (const x of parameters) {
+  x.addEventListener("input", () => {
+    edited("Edited · run analysis");
+    try {
+      const data = JSON.parse(field.value);
+      // Keep unset values invalid. A blank field must not silently become zero.
+      data[x.dataset.input] = Number.isFinite(x.valueAsNumber) ? x.valueAsNumber : null;
+      field.value = JSON.stringify(data, null, 2);
+    } catch {
+      state.textContent = "Fix the JSON before editing the parameters";
+      state.className = "status error";
+    }
+  });
+  x.addEventListener("change", run);
+}
+field.addEventListener("input", () => {
+  try {
+    syncFields(JSON.parse(field.value));
+  } catch {
+    for (const x of parameters) x.value = "";
+  }
+});
+
+$("openFile").addEventListener("click", () => $("file").click());
 window.analyze = analyze;
 setSample(samples.fixture, "fixture");

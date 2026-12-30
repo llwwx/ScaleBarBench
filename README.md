@@ -1,22 +1,26 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="ScaleBarBench · Size a scale bar for the final printed figure." width="730">
-
-**Size a scale bar for the final printed figure.**
-
-<img src="assets/badges.svg" alt="Node.js 22+ · 0BSD">
+<img src="assets/banner.svg" width="100%" alt="ScaleBarBench · From ground distance to printed length.">
 
 **English** · [简体中文](README.zh-CN.md) · [Download ZIP](https://github.com/llwwx/ScaleBarBench/archive/refs/heads/main.zip) · [CI](https://github.com/llwwx/ScaleBarBench/actions/workflows/ci.yml) · [Issues](https://github.com/llwwx/ScaleBarBench/issues)
+
+**Size a map scale bar from ground resolution and printed width. Compare nearby distances and export an SVG in millimetres.**
+
+</div>
+
+> **One-minute demo** · [Download and extract the ZIP](https://github.com/llwwx/ScaleBarBench/archive/refs/heads/main.zip), open [index.html](index.html) and select **Example A · Regional map**. Everything runs offline.
+>
+> At 10 m per pixel, a 1,200 px map printed 150 mm wide has a 42 mm target. Example A picks **2 km at 25 mm**. Click **Use 1 km** to regenerate a 12.5 mm scale bar and download the SVG.
+
+Supply a uniform ground resolution. Widths refer to the bar, excluding the SVG margins. [See the input](examples/fixture.json) · [Check the result](examples/print-choices.json)
+
+<a href="assets/demo.png"><img src="assets/demo.png" alt="A 2 km segment takes up 25 mm of a 150 mm printed map." width="100%"></a>
+
+<div align="center">
 
 [Why it helps](#why-it-helps) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Input and output](#input-and-output) · [Limits](#limits) · [Development](#development) · [License](#license)
 
 </div>
-
-**One-minute demo** · [Download and extract the ZIP](https://github.com/llwwx/ScaleBarBench/archive/refs/heads/main.zip), open [index.html](index.html) and select **Example A**. The page runs locally in your browser.
-
-At 10 m per pixel, a 1,200 px map printed 150 mm wide has a 42 mm target. Example A picks **2 km at 25 mm**. Click **Use 1 km** to regenerate a 12.5 mm scale bar and download the SVG.
-
-Supply a uniform ground resolution. Widths refer to the bar, excluding the SVG margins. [See the input](examples/fixture.json) · [Check the result](examples/print-choices.json)
 
 ## Why it helps
 
@@ -32,7 +36,9 @@ A map inset can be correct on screen and wrong on paper. Example A shows a 1,200
 
 1. [Download and extract the ZIP](https://github.com/llwwx/ScaleBarBench/archive/refs/heads/main.zip). Open [index.html](index.html) **from the extracted folder**. The single page runs offline without Node.js, an account or a server.
 2. Choose **Automatic**. **Example A** returns 2 km. Switch to **Meters** for 2000 m with the same bar length. **Example B** gives 100 m. Place the downloaded SVG at its stated width.
-3. Use **Open local JSON** or edit the JSON directly, then click **Analyze**. **Download report** saves `report.json`. **Download artifact** saves `scale-bar.svg` when available.
+3. Use **Open JSON** or expand **Source JSON** to edit the raw input, then click **Analyze**. **Download report** saves `report.json`. **Export SVG** saves `scale-bar.svg` when available.
+
+**Reading the view** · Change **Print width · mm** and click **Analyze**. Compare the marked length with the full SVG width, which includes both margins.
 
 [Example A](examples/fixture.json) · [Example B](examples/variant.json) · [Browser screenshot](assets/demo.png)
 
@@ -103,6 +109,8 @@ Use an independently verified, uniform ground resolution. The tool does not infe
 The examples are synthetic. Files opened in the browser are limited to 3,000,000 bytes. Data stays in the tab until you save a report. Reports may contain your input values. Use distinct JSON keys and finite numbers. The editor uses JavaScript `JSON.parse` and duplicate keys keep the last value.
 
 ## Development
+
+<img src="assets/badges.svg" alt="Node.js 22+ · 0BSD">
 
 [CI](.github/workflows/ci.yml) covers Node.js 22 and 24 on Linux, Windows and macOS. No packages are required.
 

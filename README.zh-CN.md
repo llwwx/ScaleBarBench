@@ -1,22 +1,26 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="ScaleBarBench · 按最终印刷宽度计算地图比例尺。" width="730">
-
-**按最终印刷宽度计算地图比例尺。**
-
-<img src="assets/badges.zh-CN.svg" alt="Node.js 22+ · 0BSD">
+<img src="assets/banner.zh-CN.svg" width="100%" alt="ScaleBarBench · 从地面距离，到纸上长度。">
 
 [English](README.md) · **简体中文** · [下载 ZIP](https://github.com/llwwx/ScaleBarBench/archive/refs/heads/main.zip) · [CI](https://github.com/llwwx/ScaleBarBench/actions/workflows/ci.yml) · [反馈问题](https://github.com/llwwx/ScaleBarBench/issues)
+
+**根据地面分辨率和印刷宽度设计地图比例尺，比较候选距离，导出毫米标注的 SVG。**
+
+</div>
+
+> **1 分钟上手** · [下载并解压](https://github.com/llwwx/ScaleBarBench/archive/refs/heads/main.zip)，双击 [index.html](index.html)，选择 **Example A · Regional map**。全程离线。
+>
+> 示例 A 的地图宽 1,200 像素，每像素 10 米，印刷宽度 150 毫米，比例尺目标宽 42 毫米。工具选中 **2 千米，对应 25 毫米**。点击 **Use 1 km** 可重建 12.5 毫米宽的比例尺并下载 SVG。
+
+需提供均匀地面分辨率。宽度指比例尺本体，不含 SVG 留白。 [查看输入](examples/fixture.json) · [核对结果](examples/print-choices.json)
+
+<a href="assets/demo.png"><img src="assets/demo.png" alt="150 mm 宽的地图上，2 km 的标尺段长 25 mm。" width="100%"></a>
+
+<div align="center">
 
 [使用场景](#使用场景) · [快速开始](#快速开始) · [计算方法](#计算方法) · [输入与输出](#输入与输出) · [适用边界](#适用边界) · [开发验证](#开发验证) · [许可](#许可)
 
 </div>
-
-**1 分钟上手** · [下载并解压](https://github.com/llwwx/ScaleBarBench/archive/refs/heads/main.zip)，双击 [index.html](index.html)，选择 **Example A**。全程在浏览器本地运行。
-
-示例 A 的地图宽 1,200 像素，每像素 10 米，印刷宽度 150 毫米，比例尺目标宽 42 毫米。工具选中 **2 千米，对应 25 毫米**。点击 **Use 1 km** 可重建 12.5 毫米宽的比例尺并下载 SVG。
-
-需提供均匀地面分辨率。宽度指比例尺本体，不含 SVG 留白。 [查看输入](examples/fixture.json) · [核对结果](examples/print-choices.json)
 
 ## 使用场景
 
@@ -32,7 +36,9 @@
 
 1. [下载并解压 ZIP](https://github.com/llwwx/ScaleBarBench/archive/refs/heads/main.zip)，在解压目录内双击 [index.html](index.html)。页面可独立离线运行，无需安装 Node.js、注册账号或启动服务器。
 2. 选择 **Automatic**，**Example A** 得到 2 km。切换为 **Meters** 后显示 2000 m，比例尺长度不变。**Example B** 得到 100 m。插入时请使用 SVG 标注的完整宽度。
-3. 用 **Open local JSON** 载入本地 JSON，也可直接修改输入框。点击 **Analyze**，再用 **Download report** 保存 `report.json`。有可导出的结果时，点击 **Download artifact** 另存 `scale-bar.svg`。
+3. 用 **Open JSON** 载入本地 JSON，也可展开 **Source JSON** 修改原始输入。点击 **Analyze**，再用 **Download report** 保存 `report.json`。有可导出的结果时，点击 **Export SVG** 另存 `scale-bar.svg`。
+
+**读图提示** · 修改 **Print width · mm**，点击 **Analyze**。对照刻度段长度与 SVG 的总宽度，后者还包含左右边距。
 
 [示例 A](examples/fixture.json) · [示例 B](examples/variant.json) · [浏览器截图](assets/demo.png)
 
@@ -103,6 +109,8 @@ if (r.summary.bar_width_mm !== 25 || r.details.label !== "2 km") process.exitCod
 示例使用合成数据。浏览器打开的文件上限为 3,000,000 字节。输入在当前标签页内处理，导出的报告可能包含输入值。请使用唯一的 JSON 键和有限数值。编辑器使用 JavaScript 的 `JSON.parse`，重复键只保留最后一个值。
 
 ## 开发验证
+
+<img src="assets/badges.zh-CN.svg" alt="Node.js 22+ · 0BSD">
 
 [CI](.github/workflows/ci.yml) 覆盖 Linux、Windows、macOS 及 Node.js 22、24，无需安装第三方包。
 
